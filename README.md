@@ -1,84 +1,141 @@
-# CoreHiveAi Blockchain
+# CoreHiveAi Blockchain v1
 
-Uma blockchain descentralizada focada em computação distribuída.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-williandev-orange)](https://ko-fi.com/williandev)
 
-## Características
+First version of the CoreHiveAi blockchain — a Proof-of-Work chain with
+its own token (CHAI), Flask REST API, MongoDB storage, wallets, mining
+and a developer interface.
 
-- Token: CHAI
-- Supply Total: 60 milhões
-- Dificuldade inicial: 4
-- Sistema de carteiras integrado
-- Interface para desenvolvedores
-- Rede de mineração distribuída
+---
 
-## Instalação no Servidor AWS
+## 🇬🇧 English
 
-1. Atualizar o sistema:
+### Features
+
+- **CHAI token** — 60M total supply, difficulty 4, 50 CHAI mining reward
+- **PoW blockchain** — block/chain models with mining and validation
+- **Flask REST API** — wallets, transactions, mining and chain endpoints
+- **MongoDB storage** — wallets, transactions, blocks, miners, developers, compute tasks
+- **Developer interface** — API-key based dev client
+- **Flat + packaged code** — top-level modules plus `api/`, `core/`, `database/`, `models/`, `wallet/` packages
+
+### Stack
+
+Python 3 · Flask · PyMongo · python-dotenv
+
+### Run
+
 ```bash
-sudo apt update && sudo apt upgrade -y
+# 1. Install MongoDB and start mongod
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Start the node/API
+python main.py
 ```
 
-2. Instalar MongoDB:
+### API endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/wallet/new` | Create wallet |
+| GET | `/wallet/balance/<address>` | Wallet balance |
+| POST | `/transaction/new` | New transaction |
+| POST | `/mine` | Mine pending transactions |
+| GET | `/chain` | Full chain |
+
+### Configuration
+
+Edit `config.py` (`BLOCKCHAIN_CONFIG`):
+
+- `MONGODB_URI` — defaults to `mongodb://localhost:27017`
+- `MONGODB_DATABASE` — defaults to `corehiveai`
+- Token params: `TOTAL_SUPPLY`, `INITIAL_DIFFICULTY`, `MINING_REWARD`, `BLOCK_TIME`
+- `network_config.py` — node IP/port and API base URL
+
+No secrets required — all values are local placeholders you can edit.
+
+### Limitations
+
+Early prototype — experimental/educational code, not audited, not for
+production or real economic value. Superseded by the `corehiveai`
+repository (SQLite + env-config version).
+
+### ☕ Support this project
+
+This project is open-source and free. If it helped you, consider supporting —
+it keeps development and new bots coming.
+
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/williandev)
+
+**Crypto donations**
+
+| Coin | Address |
+|------|---------|
+| Solana (SOL) | `G72iZdL88jHPgU3N2nPACVea9vrXJnMPBEwFp7MKg1S3` |
+| Ethereum (ETH) | `0x9B61b863a3B88feCb98F7530e6Caf7D620a35E6f` |
+| Bitcoin (BTC) | `bc1qc7ds7jtypuc9tu09x8txvx5pfxaap8qtae7at7` |
+
+**Contact:** willianfcamara.dev@gmail.com
+
+---
+
+## 🇧🇷 Português
+
+Primeira versão da blockchain CoreHiveAi — cadeia PoW com token próprio
+(CHAI), API REST em Flask, persistência MongoDB, carteiras, mineração e
+interface de desenvolvedor.
+
+### Features
+
+- **Token CHAI** — supply de 60M, dificuldade 4, recompensa de 50 CHAI
+- **Blockchain PoW** — modelos de bloco/chain com mineração e validação
+- **API REST Flask** — carteiras, transações, mineração e consulta da chain
+- **MongoDB** — carteiras, transações, blocos, mineradores, devs, tarefas de computação
+- **Interface de desenvolvedor** — cliente de API protegido por chave
+- **Código flat + pacotes** — módulos na raiz + pacotes `api/`, `core/`, `database/`, `models/`, `wallet/`
+
+### Stack
+
+Python 3 · Flask · PyMongo · python-dotenv
+
+### Como rodar
+
 ```bash
-# Importar a chave pública do MongoDB
-wget -qO - https://www.mongodb.org/static/pgp/server-5.0.asc | sudo apt-key add -
+# 1. Instale o MongoDB e inicie o mongod
+# 2. Instale as dependências
+pip install -r requirements.txt
 
-# Adicionar repositório do MongoDB
-echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/5.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-5.0.list
-
-# Atualizar pacotes
-sudo apt update
-
-# Instalar MongoDB
-sudo apt install -y mongodb-org
+# 3. Inicie o nó/API
+python main.py
 ```
 
-3. Iniciar MongoDB:
-```bash
-sudo systemctl start mongod
-sudo systemctl enable mongod
-```
+### Configuração
 
-4. Instalar Python e dependências:
-```bash
-sudo apt install python3 python3-pip -y
-pip3 install -r requirements.txt
-```
+Edite `config.py` (`BLOCKCHAIN_CONFIG`) — `MONGODB_URI`, parâmetros do
+token; e `network_config.py` para IP/porta do nó. Não há segredos
+necessários — todos os valores são placeholders locais.
 
-5. Iniciar a blockchain:
-```bash
-python3 blockchain/api.py
-```
+### Limitações
 
-## Estrutura do Projeto
+Protótipo inicial — código experimental/educacional, sem auditoria, não
+indicado para produção nem valor econômico real. Substituído pelo repo
+`corehiveai` (versão SQLite + config por env).
 
-```
-blockchain/
-├── api.py              # API REST
-├── chain.py            # Implementação da blockchain
-├── config.py           # Configurações
-├── database.py         # Gerenciador do MongoDB
-├── models/
-│   ├── block.py       # Modelo de bloco
-│   ├── transaction.py # Modelo de transação
-│   └── wallet.py      # Modelo de carteira
-├── wallet_manager.py   # Gerenciador de carteiras
-└── requirements.txt    # Dependências
-```
+### ☕ Apoie o projeto
 
-## API Endpoints
+Este projeto é open-source e gratuito. Se ele te ajudou, considere apoiar —
+ajuda a manter o desenvolvimento e novos bots chegando.
 
-- POST /wallet/new - Criar nova carteira
-- GET /wallet/balance/<address> - Consultar saldo
-- POST /transaction/new - Nova transação
-- POST /mine - Minerar bloco
-- GET /chain - Consultar blockchain
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/williandev)
 
-## Banco de Dados
+**Doações em cripto**
 
-O MongoDB é usado para armazenar:
-- Carteiras
-- Transações
-- Blocos
-- Informações dos mineradores
-- Dados dos desenvolvedores
+| Moeda | Endereço |
+|-------|----------|
+| Solana (SOL) | `G72iZdL88jHPgU3N2nPACVea9vrXJnMPBEwFp7MKg1S3` |
+| Ethereum (ETH) | `0x9B61b863a3B88feCb98F7530e6Caf7D620a35E6f` |
+| Bitcoin (BTC) | `bc1qc7ds7jtypuc9tu09x8txvx5pfxaap8qtae7at7` |
+
+**Contato:** willianfcamara.dev@gmail.com
